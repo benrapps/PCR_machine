@@ -14,6 +14,12 @@ make flash
 - Toolchain: `arm-none-eabi-gcc`, `openocd` (`interface/stlink.cfg`, `target/stm32l4x.cfg`).
 - Latest verified build size: `171,456 B` text, `116 B` data, `51,064 B` bss (`96 KB` SRAM1 + `32 KB` SRAM2, `1024 KB` Flash in [STM32L476RGTx_FLASH.ld](ld/STM32L476RGTx_FLASH.ld)).
 
+### Build and Run the UI Simulator
+
+```bash
+make clean && make sim
+```
+
 ---
 
 ## Hardware & Wiring (Nucleo-L476RG)
@@ -47,22 +53,22 @@ The display module has an onboard 3.3V regulator, so **`VCC` must be powered fro
 | [inc/lv_conf.h](inc/lv_conf.h) | LVGL v8.4.0 configuration (`16-bit` swapped RGB565, `32 KB` heap, `HAL_GetTick()` tick source) |
 | [Middlewares/lvgl](Middlewares/lvgl) | LVGL v8.4.0 library (cloned from `github.com/lvgl/lvgl` tag `v8.4.0`) |
 | [inc/ili9486.h](inc/ili9486.h), [src/ili9486.c](inc/ili9486.c) | Legacy ILI9486 driver kept for reference (not compiled in `Makefile`) |
+| [src/sim_main.c](src/sim_main.c) | Configure LVGL elements to be run on a desktop simulation instead of real hardware |
 
 ---
 
 ## Key Technical Decisions & Known Quirks
 
-1. **ST7796S vs ILI9486**: The display was initially thought to be ILI9486, which left the screen blank white. Switching to the **ST7796S** init sequence (Command Set 2 unlock `0xF0 = 0xC3, 0x96`, `0x3A = 0x55` RGB565, lock `0xF0 = 0x3C, 0x69`) resolved it.
-2. **Display Orientation & Byte Order**:
+1. **Display Orientation & Byte Order**:
    - `MADCTL` (`0x36`) is set to `0xE8` in [src/st7796s.c](src/st7796s.c) for 480×320 landscape (rotated 180°, BGR).
    - `LV_COLOR_16_SWAP` is `1` in [inc/lv_conf.h](inc/lv_conf.h) so LVGL's 16-bit pixel buffer is big-endian and can be streamed directly over SPI without per-pixel byte swapping.
-3. **Shared `SPI1` Speed Switching**:
+2. **Shared `SPI1` Speed Switching**:
    - `SystemClock_Config()` runs at **80 MHz** (4 MHz MSI → PLL).
    - Display writes run at **20 MHz SCK** (`SPI_BAUDRATEPRESCALER_4`).
    - `XPT2046_ReadRaw()` temporarily switches `SPI1->CR1` `BR` to **`/64` (1.25 MHz SCK)** during touch reads (XPT2046 max is ~2 MHz), then restores `/4`.
-4. **Touch Mapping & Edge Dead Zone**:
+3. **Touch Mapping & Edge Dead Zone**:
    - `XPT2046_GetTouch()` in [src/xpt2046.c](src/xpt2046.c) maps `ry → sx` (`width`) and `rx → sy` (`height`) across `XPT2046_RAW_MIN` (`200`) to `XPT2046_RAW_MAX` (`3900`).
-   - **Known issue**: Touch sensing stops just short of the **top and bottom physical edges** of the display. To keep all controls reliable, the UI in [src/pcr_ui.c](src/pcr_ui.c) is inset **≥12 px** from the top and **≥14 px** from the bottom. Future UI elements should stay within `y = 12..306` (or add separate Y calibration bounds in `src/xpt2046.c`).
+   - **Note**: Touch sensing stops just short of the **top and bottom physical edges** of the display. To keep all controls reliable, the UI in [src/pcr_ui.c](src/pcr_ui.c) is inset **≥12 px** from the top and **≥14 px** from the bottom. Future UI elements should stay within `y = 12..306` (or add separate Y calibration bounds in `src/xpt2046.c`).
 
 ---
 

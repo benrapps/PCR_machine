@@ -52,7 +52,6 @@ The display module has an onboard 3.3V regulator, so **`VCC` must be powered fro
 | [inc/pcr_ui.h](inc/pcr_ui.h), [src/pcr_ui.c](src/pcr_ui.c) | LVGL PCR thermocycle graph and touch editor UI; exposes `PCR_UI_GetProfile()` |
 | [inc/lv_conf.h](inc/lv_conf.h) | LVGL v8.4.0 configuration (`16-bit` swapped RGB565, `32 KB` heap, `HAL_GetTick()` tick source) |
 | [Middlewares/lvgl](Middlewares/lvgl) | LVGL v8.4.0 library (cloned from `github.com/lvgl/lvgl` tag `v8.4.0`) |
-| [inc/ili9486.h](inc/ili9486.h), [src/ili9486.c](inc/ili9486.c) | Legacy ILI9486 driver kept for reference (not compiled in `Makefile`) |
 | [src/sim_main.c](src/sim_main.c) | Configure LVGL elements to be run on a desktop simulation instead of real hardware |
 
 ---

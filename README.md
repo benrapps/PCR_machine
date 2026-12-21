@@ -40,6 +40,15 @@ The display module has an onboard 3.3V regulator, so **`VCC` must be powered fro
 | `T_CS` | Touch CS | `PB5` | `D4` | Active low |
 | `T_IRQ` | Touch IRQ | *(unused)* | — | Touch detected via `Z1` pressure over SPI |
 
+## BOM
+
+|Product|Price|Link|
+|---|---|---|
+|Nucleo-L476RG|10$|[https://www.st.com/en/evaluation-tools/nucleo-l476rg.html](https://www.st.com/en/evaluation-tools/nucleo-l476rg.html)|
+|ST7796S 4.0" TFT Touchscreen Display|$10|[https://www.aliexpress.com/item/1005057015311670.html](https://www.aliexpress.com/item/1005057015311670.html)|
+|HP05-1/14-12/24ET|$18.95|https://www.digikey.com/en/products/detail/european-thermodynamics-ltd/HP05-1-14-12-24ET/22611882?s=N4IgjCBcoExaAHALlEBVAdgSyQeQGYCyApgIYDOArgE7EgA0IlqA6gyALZYaoAsADCAC%2BQxgDZ4ILABNUAWjD8IjZKnZIAngjqQQFAMbChQA|
+|Switching Power Supply ALRS24V7R5AT|$22|https://www.digikey.com/en/products/detail/analog-technologies/Switching-Power-Supply-ALRS24V7R5AT/21723621?s=N4IgjCBcpgrATLKoDGUBmBDANgZwKYA0IA9lANriyxgAcAzCALrEAOALlCAMrsBOASwB2AcxABfYvABsAdkbQQHLgFUhA9gHl0AWXyZcAVz74QxQ1wCCZkAFthXJOMkh4FEAAUSAd3x8ABNyGrKzYAvi4zMRIiqxQ8GxxkIgu0sggAgAmXAC0YAAMEGyckCA27ACerKalBmjOQA&_gl=1*t3gv1s*_up*MQ..*_gs*MQ..&gclid=CjwKCAiAuaPZBhBXEiwAYNuvujIT6f7R5n11EY7lSNVvc9mepsDQD1Gnlr63BaYD61d5yQVzeiC9sBoCGtsQAvD_BwE&gclsrc=aw.ds&gbraid=0AAAAADrbLlhI2ymhyrMHOtIPlssbjlKzE|
+
 ---
 
 ## Architecture & File Map

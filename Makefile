@@ -77,6 +77,42 @@ flash: all
 	  -c "program $(BUILD_DIR)/$(TARGET).elf verify reset exit"
 
 clean:
-	rm -rf $(BUILD_DIR)
+	rm -rf $(BUILD_DIR) $(SIM_BUILD_DIR)
 
 .PHONY: all flash clean
+
+# LVGL Simulator Build
+
+SIM_CC ?= gcc
+SIM_BUILD_DIR = build_sim
+SIM_TARGET = $(SIM_BUILD_DIR)/ui_sim
+
+SIM_C_SOURCES = \
+src/sim_main.c \
+src/pcr_ui.c \
+$(shell find Middlewares/lvgl/src -name '*.c')
+
+SIM_INCLUDES = \
+-Iinc \
+-IMiddlewares/lvgl
+
+SIM_DEFS = -DLV_CONF_INCLUDE_SIMPLE -DSIM_BUILD
+SIM_CFLAGS = -O0 -g3 -Wall $(SIM_DEFS) $(SIM_INCLUDES) $(shell sdl2-config --cflags)
+SIM_LDFLAGS = $(shell sdl2-config --libs) -lm -lpthread
+
+SIM_OBJECTS = $(addprefix $(SIM_BUILD_DIR)/,$(notdir $(SIM_C_SOURCES:.c=.o)))
+vpath %.c $(sort $(dir $(SIM_C_SOURCES)))
+
+$(SIM_BUILD_DIR)/%.o: %.c | $(SIM_BUILD_DIR)
+	$(SIM_CC) -c $(SIM_CFLAGS) $< -o $@
+
+$(SIM_TARGET): $(SIM_OBJECTS)
+	$(SIM_CC) $(SIM_OBJECTS) $(SIM_LDFLAGS) -o $@
+
+$(SIM_BUILD_DIR):
+	mkdir -p $@
+
+sim: $(SIM_TARGET)
+	./$(SIM_TARGET)
+
+.PHONY: sim

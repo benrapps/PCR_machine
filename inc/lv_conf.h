@@ -3,18 +3,39 @@
 
 #include <stdint.h>
 
+/* Sim build flags */
+#if defined(SIM_BUILD)
+#define LV_USE_SDL 1
+#define LV_SDL_INCLUDE_PATH "SDL2/SDL.h"
+#define LV_MEM_CUSTOM 1
+#define LV_MEM_CUSTOM_INCLUDE <stdlib.h>
+#define LV_MEM_CUSTOM_ALLOC malloc
+#define LV_MEM_CUSTOM_FREE free
+#define LV_COLOR_16_SWAP 0
+#endif
+
 /* Color settings */
 #define LV_COLOR_DEPTH     16
+#ifndef SIM_BUILD
 #define LV_COLOR_16_SWAP   1
+#endif
 
 /* Memory settings */
+#ifndef SIM_BUILD
 #define LV_MEM_CUSTOM      0
 #define LV_MEM_SIZE        (32U * 1024U)
+#endif
 
 /* HAL settings */
 #define LV_DISP_DEF_REFR_PERIOD   30
 #define LV_INDEV_DEF_READ_PERIOD  20
+
+#ifndef SIM_BUILD
 #define LV_TICK_CUSTOM            1
+#else
+#define LV_TICK_CUSTOM 0
+#endif
+
 #if LV_TICK_CUSTOM
     #define LV_TICK_CUSTOM_INCLUDE "stm32l4xx_hal.h"
     #define LV_TICK_CUSTOM_SYS_TIME_EXPR (HAL_GetTick())
